@@ -15,7 +15,7 @@ tags = ["math", "ai"]
 Historically we have abused the word *proof* to mean three different things:
 
 1. **proof** (human understanding of mathematical fact).
-   A mathematician working in the traditional way proves a statement.
+   A human working in the traditional way proves a mathematical statement.
 2. **verification** (mechanical checking of correctness).
    A computer verifies that a sequence of logical steps is correct.
 3. **revelation** (knowing something is true on authority).
