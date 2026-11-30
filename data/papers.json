@@ -248,7 +248,10 @@
       {"name": "pdf", "url": "notes/multifractal_duality.pdf"},
       {"name": "arxiv", "url": "2312.08974"}
     ],
-    "tags": ["multifractal-analysis", "ifs"]
+    "tags": ["multifractal-analysis", "ifs"],
+    "ref": {
+      "journal": "RAEx"
+    }
   },
   {
     "title": "Tangents of invariant sets",

@@ -1,5 +1,72 @@
 [
   {
+    "title": "Visible parts and lower bounds for incidences",
+    "date": "2026-12-16",
+    "venue": "IMPAN Colloquium",
+    "type": "colloquium",
+    "venue_url": "https://sites.google.com/view/kolokwium/home"
+  },
+  {
+    "title": "Exceptional phenomena in the dimension theory of self-affine sets",
+    "date": "2026-12-14",
+    "venue": "IMPAN Dynamical Systems Seminar",
+    "type": "seminar",
+    "venue_url": "https://sites.google.com/impan.pl/dynamical-systems/seminar"
+  },
+  {
+    "title": "Multifractal formalism for self-affine measures",
+    "date": "2026-12-10",
+    "venue": "Bristol Ergodic Theory and Dynamical Systems Seminar",
+    "type": "seminar"
+  },
+  {
+    "title": "Visible parts and incidence lower bounds",
+    "date": "2026-12-03",
+    "venue": "University of St Andrews Colloquium",
+    "type": "colloquium",
+    "venue_url": "https://jeffhicks.net/pmc/pmc.php"
+  },
+  {
+    "title": "Visible parts and lower bounds for incidences",
+    "date": "2026-11-05",
+    "venue": "Institute Mittag-Leffler semester program on “Interactions between fractal geometry, harmonic analysis, and dynamical systems”",
+    "type": "seminar",
+    "venue_url": "https://www.mittag-leffler.se/activities/interactions-between-fractal-geometry-harmonic-analysis-and-dynamical-systems/"
+  },
+  {
+    "title": "Visible parts and lower bounds for incidences",
+    "date": "2026-10-29",
+    "venue": "Rényi Institute Analysis Seminar",
+    "type": "seminar",
+    "venue_url": "https://www.renyi.hu/en/events/seminars"
+  },
+  {
+    "title": "Multifractal formalism for measures on self-affine carpets",
+    "date": "2026-10-26",
+    "venue": "BME Fractal Geometry Seminar",
+    "type": "seminar",
+    "venue_url": "https://bmefractalseminar.pages.dev/"
+  },
+  {
+    "title": "Conformal dimension beyond self-similarity",
+    "date": "2026-06-09",
+    "venue": "FARF V",
+    "type": "contributed",
+    "venue_url": "https://farf5.math.cnrs.fr/"
+  },
+  {
+    "title": "Multi-scale properties of continued fraction sets",
+    "date": "2026-05-25",
+    "venue": "Simons Semester on “Continued Fractions, Fractals, Ergodic theory and Dynamics”",
+    "type": "minicourse"
+  },
+  {
+    "title": "Conformal dimension beyond self-similarity",
+    "date": "2026-05-07",
+    "venue": "IMPAN Geometric Analysis Seminar",
+    "type": "seminar"
+  },
+  {
     "title": "Dimension classification and branching functions",
     "date": "2026-03-09",
     "venue": "BME Fractal Geometry Seminar",
@@ -62,7 +129,7 @@
   {
     "title": "Fourier decay outside sparse frequencies",
     "date": "2024-11-04",
-    "venue": "Focused workshop on Harmonic analysis methods in fractal geometry at Erdős Center",
+    "venue": "Focused workshop on “Harmonic analysis methods in fractal geometry” at Erdős Center",
     "type": "minicourse",
     "venue_url": "https://erdoscenter.renyi.hu/events/focused-workshop-harmonic-analysis-methods-fractal-geometry"
   },
@@ -141,6 +208,12 @@
     "venue": "UBC Harmonic Analysis and Fractal Geometry Seminar",
     "type": "seminar",
     "venue_url": "https://www.pims.math.ca/scientific-event/240212-uhafgar"
+  },
+  {
+    "title": "Assouad dimension and the local geometry of fractal sets",
+    "date": "2023-12-08",
+    "venue": "University of Bonn Analysis Seminar",
+    "type": "seminar"
   },
   {
     "title": "Multifractal analysis and the geometry of Lagrange multipliers",
