@@ -27,7 +27,7 @@
   {
     "title": "Multi-scale properties of continued fraction sets",
     "type": "expository",
-    "status": "expository",
+    "status": "submitted",
     "links": [
       {"name": "pdf", "url": "notes/multiscale_continued_fractions.pdf"},
       {"name": "arxiv", "url": "2606.07139"}
@@ -36,8 +36,7 @@
   },
   {
     "title": "Monotonization of dimension spectra",
-    "type": "expository",
-    "status": "expository",
+    "type": "note",
     "links": [
       {"name": "pdf", "url": "notes/spectra_monotonization.pdf"}
     ],
@@ -73,8 +72,7 @@
   },
   {
     "title": "On the upper Assouad spectrum",
-    "type": "expository",
-    "status": "expository",
+    "type": "note",
     "links": [
       {"name": "pdf", "url": "notes/upper_assouad_spectrum.pdf"}
     ],
@@ -98,11 +96,10 @@
   },
   {
     "title": "Frostman’s lemma and subadditive functions",
-    "type": "expository",
+    "type": "note",
     "with": [
       "orgovanyi.vilma"
     ],
-    "status": "expository",
     "links": [
       {"name": "pdf", "url": "notes/subadditive_frostman.pdf"}
     ],
@@ -243,7 +240,7 @@
     "title": "Multifractal analysis via Lagrange duality",
     "type": "expository",
     "short_title": "Multifractal analysis via Lagrange duality",
-    "status": "expository",
+    "status": "accepted",
     "links": [
       {"name": "pdf", "url": "notes/multifractal_duality.pdf"},
       {"name": "arxiv", "url": "2312.08974"}
@@ -268,9 +265,8 @@
   },
   {
     "title": "Box versus packing dimensions via anti-Frostman measures",
-    "type": "expository",
+    "type": "note",
     "short_title": "Box versus packing dimensions",
-    "status": "expository",
     "links": [
       {"name": "pdf", "url": "notes/box_versus_packing.pdf"}
     ],
@@ -364,9 +360,8 @@
   },
   {
     "title": "Assouad dimension and self-similar sets satisfying the weak separation condition",
-    "type": "expository",
+    "type": "note",
     "short_title": "Assouad dichotomy",
-    "status": "expository",
     "links": [
       {"name": "pdf", "url": "notes/assouad_dichotomy.pdf"}
     ],

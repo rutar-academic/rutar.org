@@ -43,12 +43,14 @@
 \BLOCK{endfor}
 \end{threecolsec}
 
-\rsec{Publications}
+\BLOCK{for heading, papers in [("Publications", publications), ("Expository Articles", expository)] if papers}
+\rsec{\VAR{heading}}
 \begin{enumerate}[itemsep=0.5mm]
-\BLOCK{for publ in publications}
+\BLOCK{for publ in papers}
     \item \VAR{publ.with}\textit{\VAR{publ.title}}. \VAR{publ.ref}
 \BLOCK{endfor}
 \end{enumerate}
+\BLOCK{endfor}
 
 \rsec{Conferences and Presentations}
 I have given over \VAR{talks.total} presentations, including \VAR{talks.types.seminar} invited seminars, \VAR{talks.types.contributed} contributed conference talks, \VAR{talks.types.colloquium} colloquium talks, and \VAR{talks.types.minicourse} minicourses.

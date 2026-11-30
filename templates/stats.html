@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-{%- set publ_hash = load_data(path="data/papers.json") -%}
-{%- set publ_hash_research = [publ for publ in publ_hash if publ.type == "research"] -%}
-{%- set publ_hash_expository = [publ for publ in publ_hash if publ.type == "expository"] -%}
+{%- set statuses = ["published", "accepted", "submitted"] -%}
+{%- set papers = [publ for publ in load_data(path="data/papers.json") if publ.type in ["research", "expository"]] -%}
+{%- set research_count = [publ for publ in papers if publ.type == "research"] | length -%}
+{%- set expository_count = [publ for publ in papers if publ.type == "expository"] | length -%}
 <h2 id="publications">Publications</h2>
-<p>I have written <a class="hidden-link" href="/publications/"><strong>{{ publ_hash_research | length }}</strong> research papers</a>, of which:</p>
+<p>I have written <a class="hidden-link" href="/publications/#research"><strong>{{ research_count }}</strong> research papers</a> and <a class="hidden-link" href="/publications/#expository"><strong>{{ expository_count }}</strong> expository papers</a>, of which:</p>
 <ul>
-    {% for publ_type in ["published", "accepted", "submitted"] %}{{<linker.publication_count type={publ_type} />}}{% endfor %}
+    {% for status in statuses %}{{<linker.publication_count type={status} count={[publ for publ in papers if publ.status == status] | length} />}}{% endfor %}
 </ul>
 {%- set pdf_data = load_data(path="data/generated/pdf_data.json") -%}
 <p>The total page count of all of my papers is <strong>{{ pdf_data.papers.page_count }}</strong>, which gives an average of <strong>{{ pdf_data.papers.average_page_count }}</strong> pages per paper. For page-count consistency, all of my papers are prepared using the linked <a href="https://github.com/rutar-academic/template-preprint">preprint template</a>.</p>

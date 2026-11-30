@@ -8,6 +8,6 @@ insert_anchor_links = "left"
 weight = 0
 +++
 You can find a list of my non-mathematical writing grouped by subject matter [here](/tags/).
-If you are looking for my mathematical writing, see my [publications](/publications#research) or [expository notes](/publications#expository).
+If you are looking for my mathematical writing, see my [publications](/publications/#research) or [expository notes](/publications/#note).
 
 Below is a list of all of the articles in chronological order.

@@ -55,9 +55,6 @@ def make_ref(entry, journal_data):
         case "accepted":
             return f"To appear in: {journal_data[entry['ref']['journal']]['name']}"
 
-        case "expository":
-            return f"Permanent Preprint. \\url{{https://rutar.org/{get_link(entry, 'pdf')}}}"
-
 
 def normalize_publ_data(entry, auth_data, journal_data):
     return {

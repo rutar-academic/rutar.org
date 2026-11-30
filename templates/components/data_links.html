@@ -75,7 +75,6 @@
 {%- if publ.status == "submitted" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key="preprint" />}}</em> (submitted)
 {%- elif publ.status == "accepted" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key={publ.ref.journal} />}}</em> (to appear)
 {%- elif publ.status == "published" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key={publ.ref.journal} />}}</em> <b>{{ publ.ref.vol }}</b> ({{ publ.ref.year }}), {% if publ.ref.article_no %}Paper No. {{ publ.ref.article_no}}, {{ publ.ref.page_count }} pp.{% else %}{{ publ.ref.page_start }}–{{ publ.ref.page_end }}{% endif %}
-{%- elif publ.status == "expository" %}<em>Permanent Preprint</em>
 {%- endif -%}
 {% endcomponent linker.publ_status %}
 
@@ -89,10 +88,12 @@
       <td>{{<linker.data_link_arr data={load_data(path="data/people.json")} key_arr={publ.with} join_str=", " />}}</td>
     </tr>
     {%- endif -%}
+    {%- if publ.type != "note" -%}
     <tr>
       <td>Journal:</td>
       <td>{{<linker.publ_status publ={publ} />}}</td>
     </tr>
+    {%- endif -%}
     <tr>
       <td>Links:</td>
       <td class="list">{{<linker.list_links links={publ.links} />}}</td>
@@ -101,10 +102,32 @@
   </li>
 {% endcomponent linker.publication %}
 
-{% component linker.publication_count(type: string) -%}
+{% component linker.publication_list(publications: array, heading_prefix: string = "") %}
+{%- set groups = [
+    {"type": "research", "title": "Research Articles"},
+    {"type": "expository", "title": "Expository Articles"},
+    {"type": "note", "title": "Notes"}
+] -%}
+{%- set types = [publ.type for publ in publications] -%}
+{%- set groups = [group for group in groups if group.type in types] -%}
+<ul>
+  {% for group in groups -%}
+  <li><a href="#{{ group.type }}">{{ group.title }}</a></li>
+  {% endfor -%}
+</ul>
+{% for group in groups -%}
+<h2 id="{{ group.type }}">{{ heading_prefix }}{{ group.title }}</h2>
+<ol class="pubs" reversed>
+  {%- for publ in [publ for publ in publications if publ.type == group.type] %}
+  {{- <linker.publication publ={publ} /> -}}
+  {% endfor %}
+</ol>
+{% endfor -%}
+{% endcomponent linker.publication_list %}
+
+{% component linker.publication_count(type: string, count: integer) -%}
 {% if type is matching(pat="accepted") %}{% set message = "accepted but not yet published" %}{% else %}{% set message = type %}{% endif -%}
 {% if type is matching(pat="submitted") %}{% set punct = "." %}{% else %}{% set punct = ";" %}{% endif -%}
-{% set count = [publ for publ in load_data(path="data/papers.json") if publ.status == type] | length -%}
 {% if count == 1 %}{% set verb = "is" %}
 {% else %}{% set verb = "are" %}
 {% endif %}<li><strong>{{ count }}</strong> {{ verb }} {{ message }}{{ punct }}</li>
