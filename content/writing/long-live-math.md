@@ -37,7 +37,7 @@ I will continue to take great joy in discussing mathematics with the many friend
 <hr>
 
 I feel privileged to have experienced doing mathematics in the old way, and I hope that we can hold on to the practice.
-I suppose in the new world, we have different roles: to curate, to understand, to teach.
+I suppose, in the new world, we have different roles: to curate, to understand, to teach.
 There will be no more research, except through the wrangling of the machine herd; I prefer to leave this effort to others.
 
-I hope that others will join me to find what is next.
+I look forward to finding out what is next.
