@@ -22,7 +22,7 @@ But now the fog has lifted and we can see mountains in the distance.
 <hr>
 
 In the recent past I would get angry about people using AI.
-It felt like trying extract the last bit of prestige.
+It felt like trying to extract the last bit of prestige.
 Infinite slop on the arXiv; page-long AI declarations; jockeying for position as the ground changed under our feet.
 
 I understand where this comes from since I felt the competition too.
@@ -38,6 +38,6 @@ I will continue to take great joy in discussing mathematics with the many friend
 
 I feel privileged to have experienced doing mathematics in the old way, and I hope that we can hold on to the practice.
 I suppose, in the new world, we have different roles: to curate, to understand, to teach.
-There will be no more research, except through the wrangling of the machine herd; I prefer to leave this effort to others.
+There will be no more research, except through the wrangling of the machine herd; I prefer to leave this part of the effort to others.
 
 I look forward to finding out what is next.
