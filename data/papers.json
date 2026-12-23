@@ -7,7 +7,8 @@
     ],
     "status": "submitted",
     "links": [
-      {"name": "pdf", "url": "papers/gl_multifractal.pdf"}
+      {"name": "pdf", "url": "papers/gl_multifractal.pdf"},
+      {"name": "arxiv", "url": "2609.35092"}
     ],
     "tags": ["dimension-theory", "multifractal-analysis", "ifs"]
   },
@@ -204,12 +205,15 @@
       "banaji.amlan"
     ],
     "short_title": "Lower box dimension of infinitely generated self-conformal sets",
-    "status": "submitted",
+    "status": "accepted",
     "links": [
       {"name": "pdf", "url": "papers/infinite_ifs_box_dims.pdf"},
       {"name": "arxiv", "url": "2406.12821"}
     ],
-    "tags": ["dimension-theory", "ifs"]
+    "tags": ["dimension-theory", "ifs"],
+    "ref": {
+      "journal": "CAMS"
+    }
   },
   {
     "title": "Assouad spectrum of Gatzouras–Lalley carpets",

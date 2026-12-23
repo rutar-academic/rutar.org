@@ -24,6 +24,11 @@
     "name": "Bull. Lond. Math. Soc.",
     "url": "https://www.lms.ac.uk/publications/blms"
   },
+  "CAMS": {
+    "long_name": "Communications of the American Mathematical Society",
+    "name": "Comm. Amer. Math. Soc.",
+    "url": "https://pubs.ams.org/CAMS"
+  },
   "CommMathPhys": {
     "long_name": "Communications in Mathematical Physics",
     "name": "Comm. Math. Phys.",
