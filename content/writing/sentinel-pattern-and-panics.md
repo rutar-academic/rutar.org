@@ -5,7 +5,6 @@ date = 2025-11-19
 
 [extra]
 toc = false
-draft = true
 
 [taxonomies]
 tags = ["rust"]

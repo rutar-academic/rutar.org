@@ -2,6 +2,7 @@ name: Build Zola Site
 
 on:
   push:
+    branches: ['**']
   workflow_dispatch:
   schedule:
     - cron: '30 10 * * *'
@@ -11,12 +12,13 @@ permissions:
 
 jobs:
   build:
+    if: github.ref_type == 'branch' && !github.event.deleted
     runs-on: ubuntu-latest
     env:
-      ZOLA_VERSION: 0.23.3
+      ZOLA_VERSION: 0.23.6
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -43,7 +45,7 @@ jobs:
           ./scripts/pdf_data.py
 
       - name: Cache CV build
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-cv
         env:
           cache-name: cache-cv
@@ -55,7 +57,7 @@ jobs:
         run: ./scripts/cv.py
       - if: ${{ steps.cache-cv.outputs.cache-hit != 'true' }}
         name: Compile LaTeX document
-        uses: xu-cheng/latex-action@v4
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # 4.1.0
         with:
           work_in_root_file_dir: true
           root_file: "build/alex_rutar_cv.tex"
@@ -74,20 +76,48 @@ jobs:
           echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
           test "$("${RUNNER_TEMP}/bin/zola" --version)" = "zola ${ZOLA_VERSION}"
 
-      - name: Build public HTML with drafts
-        run: zola build --drafts
-        if: github.ref != 'refs/heads/master'
       - name: Build public HTML
         run: zola build
+
+      - name: Check HTML
+        run: uvx html5validator --root public/ --show-warnings
+
+      - name: Upload validated site
         if: github.ref == 'refs/heads/master'
-
-      - name: Check HTML and CSS
-        shell: bash
-        run: |
-          uvx html5validator --root public/ --show-warnings
-
-      - name: Publish to Cloudflare
-        uses: cloudflare/wrangler-action@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          command: pages deploy public "--project-name=rutar" "--branch=${{ github.ref_name }}"
-          apiToken: ${{ secrets.CF_API_TOKEN }}
+          name: site
+          path: public/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0 # Most of the site is already compressed PDFs.
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the Worker configuration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: /wrangler.jsonc
+          sparse-checkout-cone-mode: false
+
+      - name: Download validated site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: public/
+
+      - name: Publish to Cloudflare Workers
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        env:
+          # The action installs Wrangler with the deployment token in its environment.
+          NPM_CONFIG_IGNORE_SCRIPTS: "true"
+        with:
+          wranglerVersion: "4.177.0"
+          command: deploy --config wrangler.jsonc
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

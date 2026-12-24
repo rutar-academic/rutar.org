@@ -1,7 +1,7 @@
 # About
 This is a repository for my [personal webpage](https://rutar.org).
 The site is built using the [Zola](https://www.getzola.org/documentation/getting-started/installation/) static content generator.
-My site is hosted on [Cloudflare](https://pages.cloudflare.com/).
+This site is hosted on Cloudflare.
 
 ## License
 
@@ -10,12 +10,11 @@ The content for this site is [CC BY-SA 4.0](https://creativecommons.org/licenses
 
 ## Building and Verification
 
-Run `just` to build this site, or `just serve` to run a preview server.
-However, do note that the above build stage requires data which can only be downloaded from private repositories, so these will likely fail if you run it yourself.
-You can preview the site (with some data missign) by running `zola serve` from the project root to preview the site, or `zola build` to generate the webpage in the `public/`.
+Use [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6) to match the version pinned in [GitHub Actions](.github/workflows/publish.yaml).
+Run `zola --version` to verify your installation.
 
-This site is prepared for [Zola v0.23.3](https://github.com/getzola/zola/releases/tag/v0.23.3).
-
+- With access to the private paper and note repositories, run `just` to build the full site, `just serve` to preview it locally with drafts, or `just check` to build and validate it.
+- Without that access, run `zola serve --drafts` for a local preview or `zola build` to generate `public/`. These commands skip the PDF downloads, metadata generation and CV build.
 
 ### Build steps
 

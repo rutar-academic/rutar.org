@@ -1,7 +1,5 @@
-branch := `git rev-parse --abbrev-ref HEAD`
-
 public: cv
-    if [ "{{branch}}" = "master" ]; then zola build; else zola build -u "https://{{branch}}.rutar.pages.dev" --drafts; fi
+    zola build
 
 build: public
 
@@ -23,10 +21,10 @@ data: releases
     ./scripts/pdf_data.py
 
 serve: cv
-    zola serve
+    zola serve --drafts
 
 refresh:
-    gh workflow run publish.yaml
+    gh workflow run publish.yaml --ref master
 
 clean:
 	rm -rf public

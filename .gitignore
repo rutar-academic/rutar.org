@@ -1,4 +1,5 @@
 public
+.wrangler/
 .DS_Store
 static/papers
 static/notes
