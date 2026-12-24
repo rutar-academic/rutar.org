@@ -1,91 +1,75 @@
-{# 'data[key]' is a dict with attribute "url", and 'attr' is the corresponding attribute to print as the link #}
 {% component linker.data_link(key: string, data: map, attr: string = "name") %}
-  {%- if data is containing(pat=key) -%}
-    {%- set source = data[key]-%}
+  {%- if key in data -%}
+    {%- set source = data[key] -%}
     {%- if source.url -%}
-      <a rel="noopener" target="_blank" class="hidden-link" href="{{ source.url | safe }}">{{ source[attr] | safe }}</a>
+      <a rel="noopener" target="_blank" class="hidden-link" href="{{ source.url }}">{{ source[attr] }}</a>
     {%- else -%}
-      {{ source[attr] | safe }}
+      {{ source[attr] }}
     {%- endif -%}
   {%- endif -%}
 {%- endcomponent linker.data_link %}
 
-{# as above, except accepts an array of keys 'key_arr' #}
-{% component linker.data_link_arr(key_arr: array, data: map, attr: string = "name", join_str: string = " / ") %}
-  {%- for key in key_arr -%}
-  {{<linker.data_link key={key} data={data} attr={attr} />}}{% if loop.last == false%}{{ join_str }}{% endif %}
+{% component linker.list_links(links: array) %}
+  {%- set prefixes = {
+    "arxiv": "https://arxiv.org/abs/",
+    "doi": "https://doi.org/",
+    "zbl": "https://zbmath.org/",
+    "pypi": "https://pypi.org/project/",
+    "github": "https://github.com/",
+    "crates.io": "https://crates.io/crates/",
+    "pdf": "/", "slides": "/", "code": "/", "poster": "/"
+  } -%}
+  {%- for link in links -%}
+    {% if not loop.first %}&nbsp;/ {% endif -%}
+    <a rel="noopener" title="{{ link.url }}" target="_blank" href="{{ prefixes[link.name] or "" }}{{ link.url }}"{% if link.name == "code" %} download{% endif %}>{{ link.name }}</a>
   {%- endfor -%}
-{% endcomponent linker.data_link_arr %}
-
-{% component linker.list_links(links: array, pre: string = "", post: string = "") %}
-  {%- if links | length != 0 -%}
-    {{ pre | safe }}
-    {%- for link in links -%}
-      {%- set name = link.name -%}
-      {%- set url = link.url -%}
-
-      {# set prefix #}
-      {%- if name == "arxiv" %}{% set prefix = "https://arxiv.org/abs/" %}
-      {%- elif name == "doi" %}{% set prefix = "https://doi.org/" %}
-      {%- elif name == "zbl" %}{% set prefix = "https://zbmath.org/" %}
-      {%- elif name == "pypi" %}{% set prefix = "https://pypi.org/project/" %}
-      {%- elif name == "github" %}{% set prefix = "https://github.com/" %}
-      {%- elif name == "crates.io" %}{% set prefix = "https://crates.io/crates/" %}
-      {%- elif name in ["pdf", "slides", "code", "poster"] %}{% set prefix = "/" %}
-      {%- else %}{% set prefix = "" %}{% endif -%}
-
-      {# set options #}
-      {%- if name == "code" %}{% set opts = ["download"] %}
-      {%- endif -%}
-
-      <span><a rel="noopener" title = "{{ url | safe }}" target="_blank" href="{{ prefix ~ url | safe }}"{% if opts %} {{ opts | join(sep=" ") }}{% endif %}>{{ name }}</a></span>
-    {%- endfor -%}
-    {{ post | safe }}
-  {%- endif -%}
 {% endcomponent linker.list_links %}
 
-{# key is the element counted, and data is the loop for key
-- e.g. name "hare.kathryn-e", data is load_data("data/people.json")
-#}
-{% component linker.count_li(key: string, data: map, ct: integer, attr: string = "name") %}
-  <li>{{<linker.data_link key={key} data={data} attr={attr} />}} <span class="side-count">({{ ct }})</span></li>
-{% endcomponent linker.count_li %}
-
-{# consume an array of array and return a hash with keys the set of unique elements and values their respective counts #}
-{% component linker.tally_with_flatten(arr_of_arr: array, data: map, attr: string = "name") %}
+{% component linker.tally(keys: array, data: map) %}
 <ul>
-  {# construct the flattened array #}
-  {%- set flat_arr = [] -%}
-  {%- for arr in arr_of_arr -%}
-    {%- if arr is array -%}{% set_global flat_arr = [...flat_arr, ...arr] %}
-    {%- elif arr -%}{% set_global flat_arr = [...flat_arr, arr] %}
-    {%- endif -%}
-  {%- endfor -%}
-
-  {# get the counts #}
-  {%- for key in flat_arr | unique | sort -%}
-    {%- set_global ct = 0 -%}
-    {%- for elem in flat_arr -%}{% if key == elem %}{% set_global ct = ct + 1 %}{% endif %}{%- endfor %}
-  {{<linker.count_li key={key} data={data} attr={attr} ct={ct} />}}
-  {%- endfor -%}
+  {%- for key in keys | unique | sort %}
+  <li>{{<linker.data_link key={key} data={data} />}} <span class="side-count">({{ [item for item in keys if item == key] | length }})</span></li>
+  {%- endfor %}
 </ul>
-{% endcomponent linker.tally_with_flatten %}
+{% endcomponent linker.tally %}
+
+{% component linker.publication_stats(papers: array) %}
+{%- set collaborators = [] -%}
+{%- for paper in papers -%}
+  {% if paper.with %}{% set_global collaborators = [...collaborators, ...paper.with] %}{% endif %}
+{%- endfor -%}
+<section>
+  <h2>Collaborators</h2>
+  {{<linker.tally keys={collaborators} data={load_data(path="data/people.json")} />}}
+</section>
+<section>
+  <h2>Journals</h2>
+  {{<linker.tally keys={[paper.ref.journal for paper in papers if paper.ref]} data={load_data(path="data/journals.json")} />}}
+</section>
+{% endcomponent linker.publication_stats %}
 
 {% component linker.publ_status(publ: map) %}
-{%- if publ.status == "submitted" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key="preprint" />}}</em> (submitted)
-{%- elif publ.status == "accepted" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key={publ.ref.journal} />}}</em> (to appear)
-{%- elif publ.status == "published" %}<em>{{<linker.data_link data={load_data(path="data/journals.json")} key={publ.ref.journal} />}}</em> <b>{{ publ.ref.vol }}</b> ({{ publ.ref.year }}), {% if publ.ref.article_no %}Paper No. {{ publ.ref.article_no}}, {{ publ.ref.page_count }} pp.{% else %}{{ publ.ref.page_start }}–{{ publ.ref.page_end }}{% endif %}
+{%- set journal = "preprint" if publ.status == "submitted" else publ.ref.journal -%}
+<em>{{<linker.data_link data={load_data(path="data/journals.json")} key={journal} />}}</em>
+{%- if publ.status == "submitted" %} (submitted)
+{%- elif publ.status == "accepted" %} (to appear)
+{%- elif publ.status == "published" %} <b>{{ publ.ref.vol }}</b> ({{ publ.ref.year }}),
+  {% if publ.ref.article_no %}Paper No. {{ publ.ref.article_no }}, {{ publ.ref.page_count }} pp.{% else %}{{ publ.ref.page_start }}–{{ publ.ref.page_end }}{% endif %}
 {%- endif -%}
 {% endcomponent linker.publ_status %}
 
 {% component linker.publication(publ: map) %}
   {%- set pdf_url = [link.url for link in publ.links if link.name == "pdf"][0] -%}
   <li id="{{ pdf_url | replace(from="/", to="-") | replace(from=".pdf", to="") }}"><cite>{{ publ.title }}</cite>
-    <table class="pub">
+    <table>
     {%- if publ.with -%}
     <tr>
       <td>With:</td>
-      <td>{{<linker.data_link_arr data={load_data(path="data/people.json")} key_arr={publ.with} join_str=", " />}}</td>
+      <td>
+        {%- for author in publ.with -%}
+          {% if not loop.first %}, {% endif %}{{<linker.data_link data={load_data(path="data/people.json")} key={author} />}}
+        {%- endfor -%}
+      </td>
     </tr>
     {%- endif -%}
     {%- if publ.type != "note" -%}
@@ -96,7 +80,7 @@
     {%- endif -%}
     <tr>
       <td>Links:</td>
-      <td class="list">{{<linker.list_links links={publ.links} />}}</td>
+      <td>{{<linker.list_links links={publ.links} />}}</td>
     </tr>
     </table>
   </li>
@@ -108,8 +92,8 @@
     {"type": "expository", "title": "Expository Articles"},
     {"type": "note", "title": "Notes"}
 ] -%}
-{%- set types = [publ.type for publ in publications] -%}
-{%- set groups = [group for group in groups if group.type in types] -%}
+{%- set by_type = publications | group_by(attribute="type") -%}
+{%- set groups = [group for group in groups if group.type in by_type] -%}
 <ul>
   {% for group in groups -%}
   <li><a href="#{{ group.type }}">{{ group.title }}</a></li>
@@ -118,17 +102,9 @@
 {% for group in groups -%}
 <h2 id="{{ group.type }}">{{ heading_prefix }}{{ group.title }}</h2>
 <ol class="pubs" reversed>
-  {%- for publ in [publ for publ in publications if publ.type == group.type] %}
+  {%- for publ in by_type[group.type] %}
   {{- <linker.publication publ={publ} /> -}}
   {% endfor %}
 </ol>
 {% endfor -%}
 {% endcomponent linker.publication_list %}
-
-{% component linker.publication_count(type: string, count: integer) -%}
-{% if type is matching(pat="accepted") %}{% set message = "accepted but not yet published" %}{% else %}{% set message = type %}{% endif -%}
-{% if type is matching(pat="submitted") %}{% set punct = "." %}{% else %}{% set punct = ";" %}{% endif -%}
-{% if count == 1 %}{% set verb = "is" %}
-{% else %}{% set verb = "are" %}
-{% endif %}<li><strong>{{ count }}</strong> {{ verb }} {{ message }}{{ punct }}</li>
-{%- endcomponent linker.publication_count %}

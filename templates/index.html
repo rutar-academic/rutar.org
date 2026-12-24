@@ -1,59 +1,41 @@
 {% extends "base.html" %}
 {% block content %}
 {{ section.content | safe }}
-{% endblock %}
-
-{% block flexgrid %}
-<div class="display">
-<div>
-  <h2>Identifiers</h2>
-  <table>
-    <tbody>
+{% set info = config.extra.info %}
+<div class="columns">
+  <section>
+    <h2>Identifiers</h2>
+    <table>
       <tr>
         <td>email:</td>
-        <td><a href="mailto:{{ config.extra.info.email | urlencode_strict }}">{{ config.extra.info.email | replace(from="@", to=" (at) ") }}</a></td>
+        <td><a href="mailto:{{ info.email | urlencode_strict }}">{{ info.email | replace(from="@", to=" (at) ") }}</a></td>
       </tr>
       <tr>
         <td>key:</td>
-        <td><a href="{{ config.extra.info.fingerprint }}.asc">{{ config.extra.info.keyid }}</a></td>
+        <td><a href="{{ info.fingerprint }}.asc">{{ info.fingerprint[-16:] }}</a></td>
       </tr>
       <tr>
         <td>uni:</td>
-        <td><a href="mailto:{{ config.extra.info.uni | urlencode_strict }}">{{ config.extra.info.uni | replace(from="@", to=" (at) ") }}</a></td>
+        <td><a href="mailto:{{ info.uni | urlencode_strict }}">{{ info.uni | replace(from="@", to=" (at) ") }}</a></td>
       </tr>
+      {%- for profile in info.profiles %}
       <tr>
-        <td>zbmath:</td>
-        <td><a rel="noopener" target="_blank" href="https://zbmath.org/authors/{{ config.extra.info.zbmath }}">{{ config.extra.info.zbmath }}</a></td>
+        <td>{{ profile.name }}:</td>
+        <td><a rel="noopener" target="_blank" href="{{ profile.prefix }}{{ profile.id }}">{{ profile.id }}</a></td>
       </tr>
-      <tr>
-        <td>arxiv:</td>
-        <td><a rel="noopener" target="_blank" href="https://arxiv.org/a/{{ config.extra.info.arxiv }}">{{ config.extra.info.arxiv }}</a></td>
-      </tr>
-      <tr>
-        <td>github:</td>
-        <td><a rel="noopener" target="_blank" href="https://github.com/{{ config.extra.info.github }}">{{ config.extra.info.github }}</a></td>
-      </tr>
-      <tr>
-        <td>orcid:</td>
-        <td><a rel="noopener" target="_blank" href="https://orcid.org/{{ config.extra.info.orcid }}">{{ config.extra.info.orcid }}</a></td>
-      </tr>
-      <tr>
-        <td>mr-id:</td>
-        <td><a rel="noopener" target="_blank" href="https://mathscinet.ams.org/mathscinet/MRAuthorID/{{ config.extra.info.mrid }}">{{ config.extra.info.mrid }}</a></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<div>
-  <h2>Snail Mail</h2>
-  <address>
-    <p>Alex Rutar</p>
-    <p><a rel="noopener" target="_blank" class="hidden-link" href="https://www.openstreetmap.org/way/83433027">Department of Mathematics</a></p>
-    <p>University of British Columbia</p>
-    <p>1984 Mathematics Road</p>
-    <p>Vancouver BC V6T 1ZS</p>
-    <p>Canada</p>
-  </address>
-</div>
+      {%- endfor %}
+    </table>
+  </section>
+  <section>
+    <h2>Snail Mail</h2>
+    <address>
+      <p>{{ config.author }}</p>
+      <p><a rel="noopener" target="_blank" class="hidden-link" href="https://www.openstreetmap.org/way/83433027">Department of Mathematics</a></p>
+      <p>University of British Columbia</p>
+      <p>1984 Mathematics Road</p>
+      <p>Vancouver BC V6T 1ZS</p>
+      <p>Canada</p>
+    </address>
+  </section>
 </div>
 {% endblock %}

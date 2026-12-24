@@ -15,7 +15,7 @@ In this article, I will discuss some options for hosting and automating personal
 Since I primarily use [GitHub](https://github.com), this article will focus on the implementation details offered through their platform.
 However, there are many other providers which offer the same functionality described here: part of the goal of this article is to highlight some of the tools which exist, and what you might hope should be possible.
 
-### Why?
+## Why?
 Why should you bother to actually do this?
 It's (at least initially) a lot of work, with the usual [automation caveats](https://xkcd.com/1319/).
 At least, I justify it to myself in the following ways:

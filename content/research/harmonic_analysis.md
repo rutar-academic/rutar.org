@@ -1,6 +1,5 @@
 +++
 title = "Harmonic analysis"
-template = "publication_tag.html"
 description = "Fractal geometry applications in harmonic analysis"
 +++
 Many problems in harmonic analysis involve substantial geometric considerations at their core; perhaps one of the most infamous example is the Kakeya conjecture.

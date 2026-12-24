@@ -1,3 +1,3 @@
 {% component verbose_url(title: string = "") -%}
-<a rel="noopener" target="_blank" class="verbose-url" href="{{ body | safe }}">{% if title %}{{ title | safe }}{% else %}{{ body | safe }}{% endif %}</a>{%- set i=0 -%}
+<a rel="noopener" target="_blank" class="verbose-url" href="{{ body | safe }}">{{ (title or body) | safe }}</a>
 {%- endcomponent verbose_url %}

@@ -1,0 +1,5 @@
+<ul>
+  {%- for page in term.pages %}
+  <li><a href="{{ page.path }}">{{ page.title }}</a>{% if page.description %}<span class="fade"> / {{ page.description }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>

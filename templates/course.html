@@ -14,7 +14,7 @@
     <th>Updated</th><td>{{ page.extra.updated | date(format="%B %-d, %Y") }}</td>
   </tr>
   <tr>
-    <th>Contact</th><td><a href="mailto:alex@rutar.org">alex@rutar.org</a></td>
+    <th>Contact</th><td><a href="mailto:{{ config.extra.info.email }}">{{ config.extra.info.email }}</a></td>
   </tr>
 </table>
 {{ page.content | safe }}

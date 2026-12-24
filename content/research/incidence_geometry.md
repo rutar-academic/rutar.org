@@ -1,6 +1,5 @@
 +++
 title = "Incidence geometry"
-template = "publication_tag.html"
 description = "Incidence geometry"
 +++
 I am interested in the problem of studying *incidence lower bounds*.

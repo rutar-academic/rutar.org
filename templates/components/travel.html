@@ -1,37 +1,18 @@
-{% component render.location(entry: map, past: bool) %}
-{%- set current_date = now() | date(format="%Y%m%d") | int -%}
-{%- set entry_start = entry.date_start | date(format="%Y%m%d") | int -%}
-{%- set entry_end = entry.date_end | date(format="%Y%m%d") | int -%}
-
-{%- set b1 = entry_end >= current_date and not past -%}
-{%- set b2 = entry_end < current_date and past -%}
-{%- set is_current = not past and current_date >= entry_start -%}
-
-{%- if b1 or b2 -%}
-<table class="loc{% if is_current %} curr-loc{% endif %}">
-  <thead><tr><th>{{<render.osm entry={entry} />}}</th></tr></thead>
-  <tbody>
-    {%- if entry.venue %}<tr><td>{% if entry.url %}<a class="hidden-link" target="_blank" href="{{ entry.url }}">{{ entry.venue }}</a>{% else %}{{ entry.venue }}{% endif %}</td></tr>{% endif -%}
-    <tr><td>
-        {%- if entry_end > entry_start %}<em>from</em> {{ entry.date_start | date(format="%B %e, %Y") }}{%- if entry.date_end %} <em>to</em> {{ entry.date_end | date(format="%B %e, %Y") }}{% endif -%}
-        {%- else %}<em>on</em> {{ entry.date_start | date(format="%B %e, %Y") }}
-        {%- endif -%}
-      </td></tr>
-  </tbody></table>
-{%- endif %}
+{% component render.location(entry: map, current: bool = false) -%}
+<div class="visit{% if current %} current{% endif %}">
+  <strong>{{<render.osm entry={entry} />}}</strong>
+  {%- if entry.venue %}
+  <div>{% if entry.url %}<a class="hidden-link" target="_blank" href="{{ entry.url }}">{{ entry.venue }}</a>{% else %}{{ entry.venue }}{% endif %}</div>
+  {%- endif %}
+  <div>
+    {%- set multiple = entry.date_end > entry.date_start -%}
+    <em>{{ "from" if multiple else "on" }}</em> {{ entry.date_start | date(format="%B %-d, %Y") }}
+    {%- if multiple %} <em>to</em> {{ entry.date_end | date(format="%B %-d, %Y") }}{% endif -%}
+  </div>
+</div>
 {% endcomponent render.location %}
 
-{% component render.has_future_travel(travel: array) -%}
-{%- set current_date = now() | date(format="%Y%m%d") | int -%}
-{%- set has_future = false -%}
-{%- for entry in travel -%}
-  {%- set entry_date = entry.date_end | date(format="%Y%m%d") | int -%}
-  {%- if entry_date > current_date -%}{% set_global has_future = true %}{%- endif -%}
-{%- endfor -%}
-{%- if not has_future -%}<p>No future travel planned!</p>{%- endif -%}
-{%- endcomponent render.has_future_travel %}
-
 {% component render.osm(entry: map) -%}
-  {%- set location_dct = load_data(path="data/location.json") -%}
-  <a class="hidden-link" target="_blank" href="https://www.openstreetmap.org/{{ location_dct[entry.location].osm }}">{{ location_dct[entry.location].name }}</a>
+  {%- set location = load_data(path="data/location.json")[entry.location] -%}
+  <a class="hidden-link" target="_blank" href="https://www.openstreetmap.org/{{ location.osm }}">{{ location.name }}</a>
 {%- endcomponent render.osm %}

@@ -1,19 +1,12 @@
-# global information, also used in templates/atom.xml
+base_url = "https://rutar.org"
 title = "Alex Rutar's Blog"
 description = "Personal webpage for math and related topics."
 author = "Alex Rutar"
 
-base_url = "https://rutar.org"
-
-# build settings
-compile_sass = true
-build_search_index = false
 generate_feeds = true
+feed_limit = 10
+taxonomies = [{ name = "tags" }]
 skip_content_templating = ["writing/personal-site-automation/index.md"]
-
-taxonomies = [
-   {name = "tags", paginate = 10}
-]
 
 [markdown]
 external_links_target_blank = true
@@ -24,17 +17,14 @@ smart_punctuation = true
 style = "class"
 theme = "github-light"
 
-[extra]
-feed_length = 10 # number of elements to show in feed
-
-# extra information renedered on home page
 [extra.info]
 email = "alex@rutar.org"
-keyid = "0FC554378AEAD4AF"
 fingerprint = "4B75B74978D18070E5A67BDE0FC554378AEAD4AF"
 uni = "arutar@jyu.fi"
-github = "alexrutar"
-orcid = "0000-0001-5173-992X"
-mrid = "1432308"
-arxiv = "rutar_a_1"
-zbmath = "rutar.alex"
+profiles = [
+    { name = "zbmath", prefix = "https://zbmath.org/authors/", id = "rutar.alex" },
+    { name = "arxiv", prefix = "https://arxiv.org/a/", id = "rutar_a_1" },
+    { name = "github", prefix = "https://github.com/", id = "alexrutar" },
+    { name = "orcid", prefix = "https://orcid.org/", id = "0000-0001-5173-992X" },
+    { name = "mr-id", prefix = "https://mathscinet.ams.org/mathscinet/MRAuthorID/", id = "1432308" },
+]

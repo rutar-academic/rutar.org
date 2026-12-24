@@ -1,6 +1,5 @@
 +++
 title = "About"
-template = "index.html"
 description = "Personal webpage for math and related topics."
 +++
 {% <hidden_link url="/images/alex.jpg"> %}I{% </hidden_link> %} am an NSERC Postdoctoral Fellow at the {% <hidden_link url="https://www.math.ubc.ca/"> %}University of British Columbia{% </hidden_link> %}, working with {{<person key="shmerkin.pablo-s" />}}.

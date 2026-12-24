@@ -1,0 +1,22 @@
+.schedule td:first-child {
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.abstract, .abstract summary {
+  display: inline;
+}
+
+.abstract summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.abstract summary::before { content: "("; }
+.abstract summary::after { content: ")"; }
+
+.abstract small {
+  display: block;
+  color: var(--muted);
+  padding-block: .8em 1em;
+}

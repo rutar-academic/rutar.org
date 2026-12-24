@@ -1,8 +1,4 @@
 {% extends "base.html" %}
 {% block content %}
-<ul>
-{%- for page in term.pages %}
-<li class="term-list"><a href="{{ page.path }}">{{ page.title | safe }}</a><span class="fade"> / {{ page.description | safe }}</span></li>
-{%- endfor %}
-</ul>
+{% include "tags/posts.html" %}
 {% endblock %}

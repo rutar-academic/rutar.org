@@ -16,7 +16,7 @@ Here is some supplementary material:
 - [Supplementary on material on multifractal analysis](https://rutar.org/notes/multifractal_duality.pdf)
 
 
-### Exercise sheets
+## Exercise sheets
 
 Exercise 5 typo: the definition of semi-algebra was missing the assumption that it is a finite *disjoint* union (thanks Mikko for noticing this!)
 
@@ -26,7 +26,7 @@ Exercise 5 typo: the definition of semi-algebra was missing the assumption that 
 - [Exercise 4](fgd-ex-4.pdf) and [Solutions](fgd-sols-4.pdf)
 - [Exercise 5](fgd-ex-5.pdf) due 12:15pm Thursday February 19
 
-### Final project information
+## Final project information
 
 The final project will be due on Sunday, February 22 at 23:59.
 Here is the list of available projects.

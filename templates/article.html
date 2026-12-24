@@ -1,35 +1,37 @@
 {% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/giallo.css">{% endblock %}
 {% block content %}
-<div class="post-date">{% if page.draft %}DRAFT{% else %}{{ page.date | date(format="%B %-d, %Y") }}{% endif %}</div>
+<div class="post-date">{{<post_date page={page} />}}</div>
 <div class="post-author">Written by <a href="{{ config.base_url }}">{{ config.author }}</a></div>
 {% if page.extra.toc %}
-<h2>Contents</h2>
-<nav class="toc">
-<ol>
-  {% for h1 in page.toc -%}
-  <li><a href="#{{ h1.id | safe}}">{{ h1.title }}</a>
-    {% if h1.children -%}
-    <ol>
-      {% for h2 in h1.children -%}
-      <li><a href="#{{ h2.id | safe}}">{{ h2.title }}</a></li>
-      {% endfor -%}
-    </ol>
-    {%- endif %}
-  </li>
-  {%- endfor %}
-</ol>
+<nav class="toc" aria-labelledby="contents">
+  <h2 id="contents">Contents</h2>
+  <ol>
+    {%- for heading in page.toc %}
+    <li><a href="#{{ heading.id }}">{{ heading.title }}</a>
+      {%- if heading.children %}
+      <ol>
+        {%- for child in heading.children %}
+        <li><a href="#{{ child.id }}">{{ child.title }}</a></li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
 </nav>
 {% endif %}
 <div class="post-contents">
 {{ page.content | safe }}
 </div>
-<div class="post-footer">
-    <div class="post-info"><span><a class="hidden-link" href="mailto:{{ config.extra.info.email | urlencode_strict }}">{{ config.author }}</a></span><span><a class="hidden-link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+<footer>
+  <div>
+    <a href="mailto:{{ config.extra.info.email | urlencode_strict }}">{{ config.author }}</a>&nbsp;–&nbsp;<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
   </div>
-  <div class="list post-tags">
-      {%- for tag in page.taxonomies.tags | sort -%}
-      <span><a class="hidden-link" href="{{ get_taxonomy_url(kind="tags", name=tag) | safe }}">{{ tag | safe }}</a></span>
-      {%- endfor -%}
+  <div class="fade">
+    {%- for tag in page.taxonomies.tags | sort -%}
+    {% if not loop.first %}&nbsp;/&nbsp;{% endif %}<a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>
+    {%- endfor -%}
   </div>
-</div>
+</footer>
 {% endblock %}

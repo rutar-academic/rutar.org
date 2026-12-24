@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-{%- set current_date = now() | date(format="%Y%m%d") | int %}
-{%- set travel_db = load_data(path="data/where.json") -%}
-{%- set past_travel_db = load_data(path="data/generated/past_travel.json") -%}
-{%- set location_dct = load_data(path="data/location.json") -%}
-{%- set years = [entry.year for entry in past_travel_db] | unique | sort | reverse -%}
+{% set today = now() | date(format="%Y-%m-%d") %}
+{% set travel = load_data(path="data/where.json") %}
+{% set trips = travel.travel | sort(attribute="date_start") %}
+{% set past = [trip for trip in trips if trip.date_end < today] | reverse %}
+{% set years = [trip.year for trip in past] | unique %}
 
-<p>I am currently based out of the {{<render.osm entry={travel_db.permanent[0]} />}}.
+<p>I am currently based out of the {{<render.osm entry={travel.permanent[0]} />}}.
 Otherwise, you can figure out where I currently am by using this overly comprehensive account of my past and future travel.
 Jump to:</p>
 <ul>
@@ -15,9 +15,10 @@ Jump to:</p>
 </ul>
 
 <h2 id="future-travel">Future Travel</h2>
-{{<render.has_future_travel travel={travel_db.travel} />}}
-{%- for entry in travel_db.travel | sort(attribute="date_start") -%}
-{{- <render.location entry={entry} past={false} /> -}}
+{% for trip in [trip for trip in trips if trip.date_end >= today] %}
+  {{<render.location entry={trip} current={trip.date_start <= today} />}}
+{% else %}
+  <p>No future travel planned!</p>
 {% endfor %}
 
 <h2 id="past-travel">Past Travel</h2>
@@ -28,10 +29,9 @@ Jump to year:
     {%- endfor -%}
 </ul>
 {% for year in years %}
-{%- set entry_arr = [entry for entry in past_travel_db if entry.year == year] -%}
 <h3 id="past-{{ year }}">{{ year }}</h3>
-{%- for entry in entry_arr | sort(attribute="date_start") | reverse -%}
-{{- <render.location entry={entry} past={true} /> -}}
-{%- endfor -%}
-{%- endfor -%}
+{% for trip in [trip for trip in past if trip.year == year] %}
+  {{<render.location entry={trip} />}}
+{% endfor %}
+{% endfor %}
 {% endblock %}

@@ -1,6 +1,5 @@
 +++
 title = "Iterated function systems"
-template = "publication_tag.html"
 description = "Iterated function systems and the geometry of invariant sets and measures"
 +++
 A common construction for fractal sets is to use an *iterated function system*, or *IFS* for short.

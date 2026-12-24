@@ -1,6 +1,5 @@
 +++
 title = "Coarse geometry and dimension theory"
-template = "publication_tag.html"
 description = "Geometry of coarse sets and dimension theory"
 +++
 Coarse (or “fractal”) sets are sets which exhibit complex geometric properties at arbitrarily small scales.

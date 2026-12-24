@@ -1,0 +1,3 @@
+{% component post_date(page: map) -%}
+  {% if page.draft %}DRAFT{% else %}<time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time>{% endif %}
+{%- endcomponent post_date %}

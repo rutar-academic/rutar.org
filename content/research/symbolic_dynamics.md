@@ -1,6 +1,5 @@
 +++
 title = "Symbolic dynamics"
-template = "publication_tag.html"
 description = "symbolic-dynamics"
 +++
 Symbolic dynamics generally studies properties of invariant sets and measures which are defined on infinite sequences of characters of a fixed (finite or countably infinite) alphabet.

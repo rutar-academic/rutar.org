@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-{%- set publ_hash = load_data(path="data/papers.json") -%}
 <h2 id="publications">Publications</h2>
 <p>Here is a <a href="/publications/">complete list of all my publications</a> which also includes my expository articles.
 You can find some meaningless statistics about my work <a href="/stats/">here</a>.</p>
 <p>Generally speaking, my work is subdivided into a number of non-disjoint categories.
 Click on each entry to get a description of the category as well as a list of the relevant papers.</p>
 <ul>
-  {% for page in section.pages | sort(attribute="title") %}
+  {% for page in section.pages %}
   <li><a href="{{ page.path | safe }}">{{ page.title }}</a></li>
   {% endfor %}
 </ul>
@@ -26,15 +25,14 @@ If you are curious, you can also find a complete description of my <a href="/whe
       <th>Links</th>
     </tr>
   </thead>
-{%- set software_hash = load_data(path="data/software.json") -%}
-{%- for software in software_hash -%}
   <tbody>
+    {%- for software in load_data(path="data/software.json") %}
     <tr>
       <td>{{ software.description }}</td>
       <td>{{ software.lang }}</td>
-      <td class="list">{{<linker.list_links links={software.links} />}}</td>
+      <td>{{<linker.list_links links={software.links} />}}</td>
     </tr>
+    {%- endfor %}
   </tbody>
-{%- endfor -%}
 </table>
 {% endblock %}
