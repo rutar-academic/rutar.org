@@ -21,7 +21,7 @@ data: releases
     ./scripts/pdf_data.py
 
 serve: cv
-    zola serve --drafts
+    zola serve
 
 refresh:
     gh workflow run publish.yaml --ref master

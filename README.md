@@ -10,16 +10,16 @@ The content for this site is [CC BY-SA 4.0](https://creativecommons.org/licenses
 
 ## Building and Verification
 
-Use [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6) to match the version pinned in [GitHub Actions](.github/workflows/publish.yaml).
-Run `zola --version` to verify your installation.
+This site is prepared for [Zola 0.23.6](https://github.com/getzola/zola/releases/tag/v0.23.6).
 
-- With access to the private paper and note repositories, run `just` to build the full site, `just serve` to preview it locally with drafts, or `just check` to build and validate it.
-- Without that access, run `zola serve --drafts` for a local preview or `zola build` to generate `public/`. These commands skip the PDF downloads, metadata generation and CV build.
+Run `just` to build the site and `just serve` to run a local preview.
+The above commands require access to some data hosted in my private repositories.
+You can run `zola serve` to run a local preview with the data missing.
 
 ### Build steps
 
-The following steps are executed by the [`Justfile`](/Justfile).
-Python scripts require [`uv`](https://docs.astral.sh/uv/).
+The below steps are described in the [`Justfile`](/Justfile).
+There are also python scripts, which require [`uv`](https://docs.astral.sh/uv/) to run.
 
 1. Download all papers from the repositories specified in `data/papers.json` and `data/notes.json` by running `./scripts/releases.py`.
    The download location is hard-coded to `rutar-academic/<filename>` where `<filename>.pdf` is the URL in the `links` entry whose `name` is `pdf`.
